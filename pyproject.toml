@@ -1,0 +1,11 @@
+[project]
+name = "usdm-rag"
+version = "0.2.0"
+description = "Question answering over a clinical protocol PDF with cited pages: the evidence step for USDM 4.0."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastembed>=0.10",
+    "numpy>=2",
+    # MLX runs the generator on Apple silicon; other computers use the Ollama app instead.
+    "mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
